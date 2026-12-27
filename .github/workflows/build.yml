@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 "on":
@@ -9,6 +10,7 @@ name: Build Android APK
 jobs:
   build:
     runs-on: ubuntu-22.04
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,6 +26,13 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android tools
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -32,7 +41,7 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Build APK
-          run: yes | buildozer -v android debug
+        run: yes | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
