@@ -37,18 +37,18 @@ jobs:
           sudo apt-get install -y git zip unzip build-essential autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev libltdl-dev
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
-               - name: Fix SDK manager path for Buildozer
+                 - name: Fix SDK manager path for Buildozer
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           test -n "$SDKMANAGER"
           mkdir -p "$ANDROID_HOME/tools/bin"
-          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager" 
+          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
 
-       - name: Build APK
+      - name: Build APK
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           buildozer -v android debug
-
+          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
