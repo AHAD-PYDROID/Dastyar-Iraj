@@ -11,6 +11,7 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas,ttf,otf,mp3,wav,json
 version = 1.0
 
 requirements = python3,kivy,arabic-reshaper,python-bidi
+p4a.branch = v2024.01.21
 
 orientation = portrait
 fullscreen = 0
